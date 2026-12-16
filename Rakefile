@@ -37,7 +37,7 @@ Rake::ExtensionTask.new(:debug, &extension_configuration)
 
 Rake::ExtensionTask.new(:release) do |ext|
   extension_configuration.call(ext)
-  ext.instance_variable_set(:@make, ext.send(:make) + " MMTK_BUILD=release")
+  ext.define_singleton_method(:make) { |*args| super(*args) + " MMTK_BUILD=release" }
 end
 
 namespace :install do
